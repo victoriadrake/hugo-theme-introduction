@@ -7,7 +7,7 @@
     <h2 class="title is-2 top-pad">{{ i18n "index_blog_latestPosts" . }}</h2>
     {{ range first 1 .Pages.ByPublishDate.Reverse }}
     <div class="summary">
-        {{ if .Params.date }}{{ .Date.Format (.Site.Params.dateFormat | default ":date_medium") }}{{ end }}
+        {{ if .Date }}{{ .Date.Format (.Site.Params.dateFormat | default ":date_medium") }}{{ end }}
         <h3 class="title is-3 strong-post-title">
             <a href="{{ .Permalink }}">
                 {{ .Title | markdownify }}
@@ -26,7 +26,7 @@
     {{if .Site.Params.home.allPostsArchiveFormat}}
     {{ partialCached "blog/archive.html" .}}
     {{else}}
-        {{ partialCached "blog/li.html" . }}
-        {{end}}
+    {{ partialCached "blog/li.html" . }}
+    {{end}}
 </div>
 {{ end }}
