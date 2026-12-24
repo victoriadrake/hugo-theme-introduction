@@ -9,14 +9,14 @@
     <div class="summary">
         {{ if .Date }}{{ .Date.Format (.Site.Params.dateFormat | default ":date_medium") }}{{ end }}
         <h3 class="title is-3 strong-post-title">
-            <a href="{{ .Permalink }}">
+            <a href="{{ .RelPermalink }}">
                 {{ .Title | markdownify }}
             </a>
         </h3>
         <div class="markdown">
             {{ .Summary }}
             {{ if .Truncated }}
-            <a href="{{ .Permalink }}">{{ i18n "index_blog_readMore" . }}</a>
+            <a href="{{ .RelPermalink }}">{{ i18n "index_blog_readMore" . }}</a>
             {{ end }}
         </div>
     </div>

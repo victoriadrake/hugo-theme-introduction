@@ -18,11 +18,11 @@
                         {{ if .Resources.ByType "image" }}
                         <div class="card-image">
                             <figure class="image is-3by2">
-                                <a href="{{ if .Params.external_link }}{{ .Params.external_link }}{{ else }}{{ .Permalink }}{{ end }}">
+                                <a href="{{ if .Params.external_link }}{{ .Params.external_link }}{{ else }}{{ .RelPermalink }}{{ end }}">
                                     {{ with .Resources.ByType "image" }}
                                     {{ range first 1 (sort . "Params.weight") }}
                                     {{ $image := .Resize $width }}
-                                    <img src="{{ $image.Permalink }}" alt ="{{ $image.Name }}">
+                                    <img src="{{ $image.RelPermalink }}" alt="{{ $image.Name }}">
                                     {{ end }}
                                     {{ end }}
                                 </a>
@@ -30,7 +30,7 @@
                         </div>
                         {{ end }}
                         <div class="card-content has-text-centered top-pad">
-                            <h1><a href="{{ if .Params.external_link }}{{ .Params.external_link }}{{ else }}{{ .Permalink }}{{ end }}">
+                            <h1><a href="{{ if .Params.external_link }}{{ .Params.external_link }}{{ else }}{{ .RelPermalink }}{{ end }}">
                                 {{ .Title | markdownify }}
                             </a></h1>
                         </div>

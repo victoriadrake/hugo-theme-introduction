@@ -7,7 +7,7 @@
 {{ define "main" }}
 <div class="container">
     <h2 class="title is-1 top-pad strong-post-title">
-        <a href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
+        <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
     </h2>
     {{ if .Params.author }}
     <h4 class="title is-4">
