@@ -8,6 +8,8 @@
         <div class="summary">
             {{ if .Params.date }}{{ .Date.Format (.Site.Params.dateFormat | default ":date_medium") }}{{ end }}
             <h3 class="title is-3 latest-post-title"><a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></h3>
+            {{ if .Date }}{{ .Date.Format (.Site.Params.dateFormat | default ":date_medium") }}{{ end }}
+            <h3 class="title is-3 latest-post-title"><a href="{{ .Permalink }}">{{ .Title | markdownify }}</a></h3>
             <div class="markdown">
                 {{ .Summary }}
                 {{ if .Truncated }}

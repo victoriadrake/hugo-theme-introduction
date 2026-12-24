@@ -16,7 +16,7 @@
     <h2 class="title is-2 top-pad">{{ $curr }}</h2>
     {{end}}
     <li class="post-item">
-        {{ if .Params.date }}
+        {{ if .Date }}
         <span>{{ .Date.Format (.Site.Params.dateFormat | default ":date_medium") }}</span> -
         {{ end }}
         <span><a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></span>
