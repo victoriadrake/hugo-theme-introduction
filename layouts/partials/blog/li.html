@@ -1,7 +1,6 @@
 {{ range .Pages.ByPublishDate.Reverse }}
 <li class="post-item">
-    <span><a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></span>{{ if .Params.date }} -
-    <span><a href="{{ .Permalink }}">{{ .Title | markdownify }}</a></span>{{ if .Date }} -
+    <span><a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></span>{{ if .Date }} -
     <span>{{ .Date.Format (.Site.Params.dateFormat | default ":date_medium") }}</span>{{ end }}
 </li>
 {{ end }}
