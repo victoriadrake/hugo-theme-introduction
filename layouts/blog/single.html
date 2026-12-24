@@ -13,17 +13,17 @@
     <h4 class="title is-4">
         {{ $data := .Params.author }}
         By&nbsp;{{- range first 1 $data -}}
-            {{ . | markdownify }}
+        {{ . | markdownify }}
         {{- end -}}
         {{- range after 1 $data -}}
-            ,&nbsp;{{ . | markdownify }}
+        ,&nbsp;{{ . | markdownify }}
         {{- end -}}
     </h4>
     {{ end }}
     <div class="post-data">
-        {{ if .Params.date }}{{ .Date.Format (.Site.Params.dateFormat | default ":date_medium") }}{{ end }}
+        {{ if .Date }}{{ .Date.Format (.Site.Params.dateFormat | default ":date_medium") }}{{ end }}
         {{ if .Site.Params.showReadingTime | default true }}
-        {{ if .Params.date }} | {{ end }}
+        {{ if .Date }} | {{ end }}
         {{ i18n "blog_readingTime" .ReadingTime }}
         {{ end }}
     </div>
