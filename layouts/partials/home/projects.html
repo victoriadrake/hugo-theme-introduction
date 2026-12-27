@@ -21,11 +21,11 @@
                         {{ if .Resources.ByType "image" }}
                         <div class="card-image">
                             <figure class="image is-3by2">
-                                <a href="{{ .Params.external_link | default .Permalink }}"{{ if not .Params.external_link }} aria-haspopup="dialog" aria-controls="project-{{ $index }}"{{ end }}>
+                                <a href="{{ .Params.external_link | default .RelPermalink }}"{{ if not .Params.external_link }} aria-haspopup="dialog" aria-controls="project-{{ $index }}"{{ end }}>
                                     {{ with .Resources.ByType "image" }}
                                     {{ range first 1 (sort . "Params.weight") }}
                                     {{ $image := .Resize $width }}
-                                    <img class="card-thumbnail" src="{{ $image.Permalink }}" alt ="{{ $image.Name }}">
+                                    <img class="card-thumbnail" src="{{ $image.RelPermalink }}" alt="{{ $image.Name }}">
                                     {{ end }}
                                     {{ end }}
                                 </a>
@@ -33,7 +33,7 @@
                         </div>
                         {{ end }}
                         <div class="card-content has-text-centered top-pad">
-                            <h1><a href="{{ .Params.external_link | default .Permalink }}"{{ if not .Params.external_link }} aria-haspopup="dialog" aria-controls="project-{{ $index }}"{{ end }}>
+                            <h1><a href="{{ .Params.external_link | default .RelPermalink }}"{{ if not .Params.external_link }} aria-haspopup="dialog" aria-controls="project-{{ $index }}"{{ end }}>
                                 {{ .Title | markdownify }}
                             </a></h1>
                             {{ if .Params.project_timeframe }}
@@ -47,7 +47,7 @@
         </div>
         {{ if lt $numberOfProjectsToShow $totalProjects }}
         <div class="container has-text-centered top-pad">
-            <a href="{{ .Permalink }}">{{ i18n "index_projects_allProjects" . }}</a>
+            <a href="{{ .RelPermalink }}">{{ i18n "index_projects_allProjects" . }}</a>
         </div>
         {{ end }}
     </div>
@@ -77,7 +77,7 @@
                         {{ if $moreThenOneImage }}
                         <div class="item owl-height">
                         {{ end }}
-                            <img src="{{ $image.Permalink }}" class="img-responsive" alt="{{ $image.Name }}">
+                            <img src="{{ $image.RelPermalink }}" class="img-responsive" alt="{{ $image.Name }}">
                         {{ if $moreThenOneImage }}
                         </div>
                         {{ end }}

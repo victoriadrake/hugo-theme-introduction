@@ -177,9 +177,10 @@ test('project links work without JavaScript', async () => {
   const { page } = await visit({ javaScriptEnabled: false })
   try {
     const trigger = page.locator('.card[data-target] a').first()
+    // hrefs are root-relative (RelPermalink); resolve before comparing to page.url()
     const target = await trigger.getAttribute('href')
     await trigger.click()
-    assert.equal(page.url(), target)
+    assert.equal(page.url(), new URL(target, baseURL).href)
     assert.equal(await page.locator('h1').count(), 1)
   } finally { await page.close() }
 })

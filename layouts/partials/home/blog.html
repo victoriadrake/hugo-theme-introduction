@@ -7,11 +7,11 @@
         {{ range first 1 .Pages.ByPublishDate.Reverse }}
         <div class="summary">
             {{ if .Date }}{{ .Date.Format (.Site.Params.dateFormat | default ":date_medium") }}{{ end }}
-            <h3 class="title is-3 latest-post-title"><a href="{{ .Permalink }}">{{ .Title | markdownify }}</a></h3>
+            <h3 class="title is-3 latest-post-title"><a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></h3>
             <div class="markdown">
                 {{ .Summary }}
                 {{ if .Truncated }}
-                <a href="{{ .Permalink }}">{{ i18n "index_blog_readMore" . }}</a>
+                <a href="{{ .RelPermalink }}">{{ i18n "index_blog_readMore" . }}</a>
                 {{ end }}
             </div>
         </div>
@@ -32,7 +32,7 @@
 </div>
 {{ else }}
 <div class="container has-text-centered top-pad">
-    <a href="{{ .Permalink }}">{{ i18n "index_blog_allPosts" . }}</a>
+    <a href="{{ .RelPermalink }}">{{ i18n "index_blog_allPosts" . }}</a>
 </div>
 {{ end }}
 
